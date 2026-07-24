@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login e Cadastro</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: aqua;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        main {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        /* Oculta todas as caixas por padrão */
+        #box-login, #box-cadastro, #box-recuperar-senha {
+            background-color: aliceblue;
+            display: none; /* Alterado de flex para none */
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Classe que define qual tela está visível no momento */
+        .ativo {
+            display: flex !important;
+        }
+
+        #box-login h1, #box-cadastro h1, #box-recuperar-senha h1 {
+            font: 900 40px Arial;
+            color: #333;
+        }
+
+        .input-caixa {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 15px;
+        }
+
+        .input-caixa input {
+            padding: 12px;
+            font-weight: 700;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .input-caixa button {
+            padding: 12px;
+            background-color: #007BFF;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .input-caixa button:hover {
+            background-color: #0056b3;
+        }
+
+        a {
+            color: #007BFF;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        p {
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section id="box-login" class="ativo">
+            <h1>Login</h1>
+            <div class="input-caixa">
+                <input type="text" id="login-usuario" placeholder="Usuário">
+                <input type="password" id="login-senha" placeholder="Senha">
+                <button id="btn-entrar">Entrar</button>
+                <a href="#" id="btn-link-recuperar">Esqueceu a senha?</a>
+            </div>
+            <p>Ainda não tem cadastro? <a href="#" id="btn-link-cadastrar">Cadastrar Usuário</a></p>
+        </section>
+
+        <section id="box-cadastro">
+            <h1>Cadastrar</h1>
+            <div class="input-caixa">
+                <input type="text" id="cad-nome" placeholder="Nome">
+                <input type="text" id="cad-usuario" placeholder="Usuário">
+                <input type="password" id="cad-senha" placeholder="Senha">
+                <button id="btn-efetuar-cadastro">Cadastrar</button>
+            </div>
+            <p>Já tem cadastro? <a href="#" id="btn-link-logar">Faça login</a> </p>
+        </section>
+
+        <section id="box-recuperar-senha">
+            <h1>Recuperar</h1>
+            <div class="input-caixa">
+                <input type="text" placeholder="Usuário" id="recup-usuario">
+                <input type="password" placeholder="Nova senha" id="recup-senha">  
+                <button id="btn_recuperar">Alterar Senha</button>
+                <a href="#" id="btn-back-recuperar">Voltar para o Login</a>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
